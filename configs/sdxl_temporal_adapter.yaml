@@ -1,0 +1,58 @@
+checkpoint:
+  path: /path/to/sdxl
+  single_file:
+  torch_dtype: float16
+  local_files_only: true
+  enable_xformers: false
+
+adapter:
+  mid_channels:
+  token_dim: 256
+  min_compression: 32
+  max_tokens: 256
+  patch_size: 2
+  extractor_depth: 4
+  extractor_heads: 8
+  temporal_depth: 8
+  temporal_heads: 8
+  mlp_ratio: 4.0
+  kv_latent_dim: 128
+  history_max_tokens: 1024
+  history_recent_frames: 4
+  history_detach: true
+  zero_init: true
+
+dataset:
+  manifest: examples/manifest.jsonl
+  resolution: 1024
+  frames_per_clip: 8
+  frame_stride: 1
+  center_crop: true
+  random_flip: false
+
+optimizer:
+  # Set to "muon" to use DeepSeek-V4-style Muon on 2D adapter matrix weights,
+  # while keeping biases, norms, gates, learned queries, and conv kernels on AdamW.
+  name: adamw
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+  max_grad_norm: 1.0
+  muon_momentum: 0.95
+  muon_nesterov: true
+  muon_ns_steps: 5
+  muon_adjust_lr_fn: match_rms_adamw
+
+output_dir: runs/sdxl-temporal-adapter
+batch_size: 1
+num_workers: 2
+max_steps: 1000
+gradient_accumulation_steps: 1
+mixed_precision: fp16
+seed: 42
+scheduled_sampling_start: 0.0
+scheduled_sampling_end: 0.25
+scheduled_sampling_warmup_steps: 5000
+save_every: 500
+log_every: 10
+device: cuda

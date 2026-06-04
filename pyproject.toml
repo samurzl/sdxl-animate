@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdxl-animate"
+version = "0.1.0"
+description = "Autoregressive temporal adapter training and generation for frozen SDXL checkpoints."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "sdxl-animate contributors" }]
+dependencies = [
+  "torch>=2.1",
+  "pillow>=10",
+  "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+sdxl = [
+  "accelerate>=0.30",
+  "diffusers>=0.30",
+  "safetensors>=0.4",
+  "transformers>=4.40",
+]
+video = [
+  "imageio>=2.34",
+  "imageio-ffmpeg>=0.5",
+]
+ingest = [
+  "imageio-ffmpeg>=0.5",
+  "requests>=2.32",
+  "scenedetect[opencv]>=0.7",
+  "transnetv2-pytorch>=1.0.5",
+  "wdtagger[cpu]>=0.16",
+]
+dev = [
+  "pytest>=8",
+  "ruff>=0.5",
+]
+
+[project.scripts]
+sdxl-animate = "sdxl_animate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
